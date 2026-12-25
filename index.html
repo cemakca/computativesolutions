@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computative Solutions — İş Yeri Politikası / Workplace Policy</title>
+  <style>
+    :root {
+      --navy-950: #061322;
+      --navy-900: #0a1d31;
+      --navy-800: #112d49;
+      --navy-700: #1b3f63;
+      --teal-700: #0b6e78;
+      --teal-600: #0d8a8a;
+      --teal-500: #14a89d;
+      --teal-400: #2cc5b8;
+      --teal-50: #eef9f8;
+      --teal-100: #d5f0ed;
+      --slate-50: #f6f8fb;
+      --slate-100: #edf1f6;
+      --slate-200: #d9e2ec;
+      --slate-300: #bcc9d8;
+      --slate-500: #5d6f82;
+      --slate-600: #465768;
+      --slate-700: #314252;
+      --ink: #162435;
+      --white: #ffffff;
+      --amber-bg: #fff8ea;
+      --amber-border: #e6c687;
+      --amber-text: #6e4e12;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 2px 8px rgba(7, 22, 38, 0.05);
+      --shadow-md: 0 10px 30px rgba(7, 22, 38, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--slate-50);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    /* Language visibility controls */
+    body.view-tr .en-block,
+    body.view-tr .lang-en {
+      display: none !important;
+    }
+
+    body.view-en .tr-block,
+    body.view-en .lang-tr {
+      display: none !important;
+    }
+
+    body.view-tr .bilingual-grid,
+    body.view-en .bilingual-grid {
+      grid-template-columns: 1fr;
+    }
+
+    body.view-tr .lang-divider,
+    body.view-en .lang-divider {
+      display: none !important;
+    }
+
+    body.view-tr .col-head-row,
+    body.view-en .col-head-row {
+      display: none !important;
+    }
+
+    /* Hero Header */
+    .doc-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 48%, #0d3a4f 82%, #0d5a60 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px 34px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .doc-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 88% 22%, rgba(44, 197, 184, 0.22) 0%, rgba(44, 197, 184, 0) 42%),
+        radial-gradient(circle at 12% 100%, rgba(13, 138, 138, 0.16) 0%, rgba(13, 138, 138, 0) 40%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: auto, auto, 36px 36px, 36px 36px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .brand-text .company-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand-text .company-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal-400);
+      margin-top: 4px;
+    }
+
+    .brand-text .company-tagline {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 5px;
+      font-weight: 400;
+    }
+
+    .doc-title-area {
+      flex: 1 1 380px;
+      text-align: right;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(44, 197, 184, 0.16);
+      border: 1px solid rgba(44, 197, 184, 0.42);
+      color: #b7f5ef;
+      margin-bottom: 10px;
+    }
+
+    .doc-title-area h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.22;
+      color: var(--white);
+    }
+
+    .doc-title-area .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 400;
+    }
+
+    .doc-title-area .slash-sep {
+      color: var(--teal-400);
+      margin: 0 6px;
+      font-weight: 400;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--navy-900);
+    }
+
+    .lang-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(10, 29, 49, 0.22);
+    }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid var(--teal-600);
+      background: var(--white);
+      color: var(--teal-700);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--teal-600);
+      color: var(--white);
+    }
+
+    /* Notice Banner */
+    .note-banner {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid #c9922b;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      color: var(--amber-text);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .note-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .note-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    body.view-tr .note-grid,
+    body.view-en .note-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .note-grid p {
+      margin: 0;
+    }
+
+    /* Metadata Card */
+    .meta-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .meta-card-head {
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 11px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--navy-800);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .meta-table tr {
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .meta-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .meta-table th {
+      width: 28%;
+      text-align: left;
+      padding: 11px 20px;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: #fafcfe;
+      border-right: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    .meta-table td {
+      padding: 11px 20px;
+      font-size: 13.3px;
+      color: var(--slate-700);
+      vertical-align: top;
+    }
+
+    .meta-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    body.view-tr .meta-split,
+    body.view-en .meta-split {
+      grid-template-columns: 1fr;
+    }
+
+    .placeholder {
+      display: inline-block;
+      background: var(--teal-50);
+      border: 1px dashed var(--teal-500);
+      color: var(--teal-700);
+      border-radius: 4px;
+      padding: 0 6px;
+      font-size: 0.92em;
+      font-weight: 500;
+      white-space: normal;
+    }
+
+    /* Quick TOC */
+    .toc-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--slate-500);
+      margin: 0 0 12px;
+    }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--navy-800);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--teal-50);
+      color: var(--teal-700);
+    }
+
+    .toc-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-600);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Column Header Strip */
+    .col-head-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding: 0 26px 8px;
+      margin-bottom: 6px;
+    }
+
+    .col-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy-800);
+    }
+
+    .col-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--teal-600);
+    }
+
+    .col-dot.en {
+      background: var(--navy-700);
+    }
+
+    /* Policy Section Cards */
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--navy-800);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-card.accent-teal {
+      border-top-color: var(--teal-600);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--navy-900), var(--teal-700));
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+
+    .sec-titles {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: baseline;
+    }
+
+    body.view-tr .sec-titles,
+    body.view-en .sec-titles {
+      grid-template-columns: 1fr;
+    }
+
+    .sec-titles h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.3;
+    }
+
+    .sec-titles .en-title {
+      color: var(--navy-700);
+    }
+
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      position: relative;
+    }
+
+    .lang-col {
+      min-width: 0;
+    }
+
+    .tr-block {
+      padding-right: 4px;
+    }
+
+    .en-block {
+      padding-left: 16px;
+      border-left: 1px solid var(--slate-200);
+    }
+
+    body.view-en .en-block {
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .col-mini-tag {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-col p {
+      margin: 0 0 11px;
+      color: var(--ink);
+    }
+
+    .lang-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lang-col ul,
+    .lang-col ol {
+      margin: 8px 0 10px;
+      padding-left: 19px;
+    }
+
+    .lang-col li {
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .lang-col li:last-child {
+      margin-bottom: 0;
+    }
+
+    .lang-col strong {
+      color: var(--navy-900);
+    }
+
+    .lang-col em {
+      color: var(--slate-600);
+    }
+
+    .highlight-strip {
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: var(--navy-900);
+    }
+
+    .tier-list {
+      list-style: none;
+      padding-left: 0 !important;
+      margin: 10px 0 0;
+    }
+
+    .tier-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 12px;
+      margin-bottom: 7px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 7px;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--navy-800);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tier-list li.severe .tier-badge {
+      background: #9f2a2b;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 28px;
+      padding: 20px 26px;
+      background: var(--navy-950);
+      color: rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12.8px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-brand span.dot {
+      color: var(--teal-400);
+    }
+
+    .footer-meta {
+      text-align: right;
+      line-height: 1.5;
+    }
+
+
+    .meta-link,
+    .inline-link {
+      color: var(--teal-700);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(11, 110, 120, 0.28);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .meta-link:hover,
+    .inline-link:hover {
+      color: var(--navy-900);
+      border-bottom-color: var(--navy-900);
+    }
+
+    .head-link {
+      color: var(--navy-800);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .head-link:hover {
+      color: var(--teal-700);
+      text-decoration: underline;
+    }
+
+    .footer-link {
+      color: #a9efe8;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .page-shell {
+        padding: 16px 12px 40px;
+      }
+
+      .doc-header {
+        padding: 26px 22px 24px;
+      }
+
+      .doc-title-area {
+        text-align: left;
+      }
+
+      .doc-title-area h1 {
+        font-size: 22px;
+      }
+
+      .col-head-row {
+        display: none;
+      }
+
+      .sec-titles,
+      .bilingual-grid,
+      .note-grid,
+      .meta-split {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .tr-block {
+        padding-right: 0;
+      }
+
+      .en-block {
+        padding-left: 0;
+        padding-top: 14px;
+        border-left: none;
+        border-top: 1px dashed var(--slate-300);
+      }
+
+      body.view-both .col-mini-tag {
+        display: inline-block;
+      }
+
+      .meta-table th {
+        width: 36%;
+        padding: 9px 12px;
+      }
+
+      .meta-table td {
+        padding: 9px 12px;
+      }
+
+      .footer-meta {
+        text-align: left;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff;
+        font-size: 9.8pt;
+        line-height: 1.48;
+      }
+
+      .page-shell {
+        max-width: none;
+        padding: 0;
+      }
+
+      .toolbar,
+      .toc-card {
+        display: none !important;
+      }
+
+      .doc-header {
+        box-shadow: none;
+        border-radius: 8px;
+        padding: 20px 22px;
+        margin-bottom: 14px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-title-area h1 {
+        font-size: 18pt;
+      }
+
+      .note-banner {
+        padding: 10px 12px;
+        font-size: 8.6pt;
+        margin-bottom: 12px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .meta-card {
+        box-shadow: none;
+        margin-bottom: 14px;
+        break-inside: avoid;
+      }
+
+      .meta-table th,
+      .meta-table td {
+        padding: 6px 12px;
+        font-size: 8.8pt;
+      }
+
+      .col-head-row {
+        padding: 0 14px 4px;
+      }
+
+      .section-card {
+        box-shadow: none;
+        padding: 14px 16px;
+        margin-bottom: 11px;
+        border-radius: 6px;
+        break-inside: avoid;
+      }
+
+      .section-head {
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+
+      .sec-num {
+        width: 26px;
+        height: 26px;
+        font-size: 9.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sec-titles h2 {
+        font-size: 11.2pt;
+      }
+
+      .bilingual-grid {
+        gap: 18px;
+      }
+
+      .en-block {
+        padding-left: 12px;
+      }
+
+      .tier-list li,
+      .highlight-strip,
+      .placeholder {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+
+      .meta-link,
+      .inline-link,
+      .head-link {
+        color: #162435;
+        border-bottom: none;
+      }
+
+      .footer-link {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .doc-footer {
+        padding: 12px 16px;
+        margin-top: 14px;
+        border-radius: 6px;
+        font-size: 8.5pt;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="view-both">
+  <div class="page-shell">
+
+    <!-- Header Banner -->
+    <header class="doc-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <svg class="brand-mark" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Computative Solutions Emblem">
+            <defs>
+              <linearGradient id="csGrad" x1="10" y1="8" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38d3c6" />
+                <stop offset="52%" stop-color="#14a89d" />
+                <stop offset="100%" stop-color="#1d6fa3" />
+              </linearGradient>
+            </defs>
+            <path d="M40 6L68 17.5V39.5C68 56.2 55.9 68.4 40 74C24.1 68.4 12 56.2 12 39.5V17.5L40 6Z" stroke="url(#csGrad)" stroke-width="3.6" fill="rgba(13, 58, 79, 0.35)" stroke-linejoin="round" />
+            <path d="M49 27.5C46.2 24.9 42.3 23.5 38 23.5C28.9 23.5 22 30.7 22 39.5C22 48.3 28.9 55.5 38 55.5C45.3 55.5 51.3 51.1 53.3 44.5" stroke="url(#csGrad)" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M31.5 39.8L38.2 46.2L54.5 27.5" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="54.5" cy="27.5" r="3.4" fill="#38d3c6" />
+            <circle cx="38" cy="23.5" r="2.6" fill="#38d3c6" />
+            <circle cx="38" cy="55.5" r="2.6" fill="#14a89d" />
+          </svg>
+          <div class="brand-text">
+            <div class="company-name">Computative Solutions</div>
+            <div class="company-sub">AI Governance &amp; Compliance</div>
+            <div class="company-tagline">
+              <span class="lang-tr">Güvenilir Yapay Zekâ. Uyumlu İnovasyon.</span>
+              <span class="lang-tr lang-en"> · </span>
+              <span class="lang-en">Trustworthy AI. Compliant Innovation.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-title-area">
+          <div class="doc-badge">
+            <span class="lang-tr">Kurumsal Politika Belgesi</span>
+            <span class="lang-tr lang-en"> / </span>
+            <span class="lang-en">Corporate Policy</span>
+            · v1.0
+          </div>
+          <h1>
+            <span class="lang-tr">İş Yeri Politikası</span>
+            <span class="lang-tr lang-en slash-sep">/</span>
+            <span class="lang-en">Workplace Policy</span>
+          </h1>
+          <p class="subtitle">
+            <span class="lang-tr">Etik, Güvenli ve Sorumlu Çalışma Standartları</span>
+            <span class="lang-tr lang-en"> · </span>
+            <span class="lang-en">Standards for Ethical, Secure &amp; Responsible Operations</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Control Bar -->
+    <div class="toolbar" role="region" aria-label="Görünüm Kontrolleri / View Controls">
+      <div class="toolbar-left">
+        <span class="toolbar-label">
+          <span class="lang-tr">Dil</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Language</span>:
+        </span>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-view="both" onclick="setView('both')">TR / EN</button>
+          <button type="button" class="lang-btn" data-view="tr" onclick="setView('tr')">Türkçe</button>
+          <button type="button" class="lang-btn" data-view="en" onclick="setView('en')">English</button>
+        </div>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span class="lang-tr">Yazdır / PDF Kaydet</span>
+        <span class="lang-tr lang-en"> · </span>
+        <span class="lang-en">Print / Save PDF</span>
+      </button>
+    </div>
+
+    <!-- Legal / Customization Note -->
+    <div class="note-banner" role="note">
+      <div class="note-icon" aria-hidden="true">ℹ</div>
+      <div class="note-grid">
+        <p class="tr-block">
+          <strong>Taslak Bilgilendirmesi:</strong> Köşeli parantez içindeki alanları kendi operasyonel yapınıza göre doldurunuz. İş hukuku ve veri koruma yükümlülükleri faaliyet gösterilen ülkeye göre değişiklik gösterebileceğinden, yürürlüğe almadan önce ilgili yargı yetkisindeki hukuk danışmanınız tarafından gözden geçirilmesi önerilir.
+        </p>
+        <p class="en-block">
+          <strong>Draft Notice:</strong> Please complete the bracketed placeholders to match your operational structure. Because employment and data protection requirements vary by jurisdiction, this draft should be reviewed by qualified legal counsel in each applicable jurisdiction prior to adoption.
+        </p>
+      </div>
+    </div>
+
+    <!-- Document Control Table -->
+    <section class="meta-card" aria-label="Belge Kontrol Bilgileri / Document Control">
+      <div class="meta-card-head">
+        <span>
+          <span class="lang-tr">Belge Kontrol Tablosu</span>
+          <span class="lang-tr lang-en"> / </span>
+          <span class="lang-en">Document Control Summary</span>
+        </span>
+        <span><a class="head-link" href="https://www.computative.solutions" target="_blank" rel="noopener noreferrer">www.computative.solutions</a></span>
+      </div>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>
+              <span class="lang-tr">Kurum</span>
+              <span class="lang-tr lang-en"> / </span>
+              <span class="lang-en">Organization</span>
+            </th>
+            <td><strong>Computative Solutions</strong> — AI Governance &amp; Compliance</td>
+          </tr>
+          <tr>
+            <th>
+              <span class="lang-tr">Belge Türü ve Sürüm</span>
+              <span class="lang-tr lang-en"> / </span>
+              <span class="lang-en">Document Type &amp; Version</span>
+            </th>
+            <td>
+              <div class="meta-split">
+                <div class="tr-block">Kurumsal İş Yeri Politikası — Sürüm 1.0 (Taslak)</div>
+                <div class="en-block">Corporate Workplace Policy — Version 1.0 (Draft)</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th>
+              <span class="lang-tr">Yürürlük Tarihi</span>
+              <span class="lang-tr lang-en"> / </span>
+              <span class="lang-en">Effective Date</span>
+            </th>
+            <td><strong>25.12.2026</strong></td>
+          </tr>
+          <tr>
+            <th>
+              <span class="lang-tr">Politika Sahibi / Onay</span>
+              <span class="lang-tr lang-en"> / </span>
+              <span class="lang-en">Policy Owner / Approval</span>
+            </th>
+            <td><strong>Dr. Cem Akça</strong></td>
+          </tr>
+          <tr>
+            <th>
+              <span class="lang-tr">Gözden Geçirme Sıklığı</span>
+              <span class="lang-tr lang-en"> / </span>
+              <span class="lang-en">Review Cycle</span>
+            </th>
+            <td>
+              <div class="meta-split">
+                <div class="tr-block">Yılda bir kez veya önemli mevzuat / operasyonel değişikliklerde</div>
+                <div class="en-block">Annually or upon material regulatory / operational changes</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th>
+              <span class="lang-tr">İletişim</span>
+              <span class="lang-tr lang-en"> / </span>
+              <span class="lang-en">Contact</span>
+            </th>
+            <td><a class="meta-link" href="https://www.computative.solutions" target="_blank" rel="noopener noreferrer">www.computative.solutions</a> · <a class="meta-link" href="mailto:info@computative.solutions">info@computative.solutions</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Quick Navigation -->
+    <nav class="toc-card" aria-label="İçindekiler / Table of Contents">
+      <p class="toc-title">
+        <span class="lang-tr">Bölümler</span>
+        <span class="lang-tr lang-en"> / </span>
+        <span class="lang-en">Sections</span>
+      </p>
+      <ul class="toc-list">
+        <li><a href="#sec-1"><span class="toc-num">01</span><span><span class="lang-tr">Amaç ve Kapsam</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Purpose &amp; Scope</span></span></a></li>
+        <li><a href="#sec-2"><span class="toc-num">02</span><span><span class="lang-tr">Temel Değerler ve İş Etiği</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Core Values &amp; Ethics</span></span></a></li>
+        <li><a href="#sec-3"><span class="toc-num">03</span><span><span class="lang-tr">Çalışma Düzeni &amp; Hibrit Model</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Work Arrangements &amp; Hybrid</span></span></a></li>
+        <li><a href="#sec-4"><span class="toc-num">04</span><span><span class="lang-tr">Saygılı İş Yeri &amp; Eşitlik</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Respectful Workplace &amp; Equality</span></span></a></li>
+        <li><a href="#sec-5"><span class="toc-num">05</span><span><span class="lang-tr">Çıkar Çatışması &amp; Hediyeler</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Conflicts of Interest &amp; Gifts</span></span></a></li>
+        <li><a href="#sec-6"><span class="toc-num">06</span><span><span class="lang-tr">Bilgi Güvenliği &amp; Gizlilik</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Information Security &amp; Privacy</span></span></a></li>
+        <li><a href="#sec-7"><span class="toc-num">07</span><span><span class="lang-tr">Sorumlu Yapay Zekâ Kullanımı</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Responsible AI Use</span></span></a></li>
+        <li><a href="#sec-8"><span class="toc-num">08</span><span><span class="lang-tr">İSG ve Çalışan Esenliği</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Health, Safety &amp; Well-Being</span></span></a></li>
+        <li><a href="#sec-9"><span class="toc-num">09</span><span><span class="lang-tr">Bildirim Kanalları &amp; Koruma</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Reporting &amp; Non-Retaliation</span></span></a></li>
+        <li><a href="#sec-10"><span class="toc-num">10</span><span><span class="lang-tr">İhlaller ve Yaptırımlar</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Violations &amp; Enforcement</span></span></a></li>
+        <li><a href="#sec-11"><span class="toc-num">11</span><span><span class="lang-tr">Güncelleme ve Eğitim</span><span class="lang-tr lang-en"> / </span><span class="lang-en">Updates &amp; Training</span></span></a></li>
+      </ul>
+    </nav>
+
+    <!-- Language Column Header Labels -->
+    <div class="col-head-row" aria-hidden="true">
+      <div class="col-pill"><span class="col-dot"></span> Türkçe Metin</div>
+      <div class="col-pill"><span class="col-dot en"></span> English Text</div>
+    </div>
+
+    <!-- Section 1 -->
+    <article id="sec-1" class="section-card accent-teal">
+      <div class="section-head">
+        <div class="sec-num">01</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Amaç ve Kapsam</h2>
+          <h2 class="en-block en-title">Purpose and Scope</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <p>Bu politika, Computative Solutions’ın <strong>“Trustworthy AI. Compliant Innovation.”</strong> (Güvenilir Yapay Zekâ, Uyumlu İnovasyon) ilkesini şirket içi çalışma kültürüne taşımak; güvenli, adil, şeffaf ve etik bir çalışma ortamının standartlarını belirlemek amacıyla hazırlanmıştır. Kurumun müşterilerine sunduğu stratejik danışmanlık, risk yönetimi, mevzuat uyumu ve etik yapay zekâ çerçeveleri alanlarındaki rehberlik, öncelikle kendi iç süreçlerimizde de uygulanır.</p>
+          <p>Bu politika; tam ve yarı zamanlı çalışanları, yöneticileri, sözleşmeli danışmanları, stajyerleri ve şirket adına hareket eden tüm alt yüklenicileri kapsar. Fiziksel ofisler, uzaktan/hibrit çalışma alanları, müşteri sahaları, iş seyahatleri ve şirket içi veya dışı tüm dijital iletişim kanalları için geçerlidir.</p>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <p>This policy translates Computative Solutions’ core principle—<strong>“Trustworthy AI. Compliant Innovation.”</strong>—into everyday workplace standards, establishing a safe, fair, transparent, and ethical working environment. The guidance we provide to clients across strategic advisory, risk management, regulatory compliance, and ethical AI frameworks applies first and foremost within our own internal operations.</p>
+          <p>This policy covers all full-time and part-time employees, managers, contractors, consultants, interns, and subcontractors acting on behalf of the firm. It applies across physical offices, remote and hybrid workspaces, client sites, business travel, and all internal or external digital communication channels.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 2 -->
+    <article id="sec-2" class="section-card">
+      <div class="section-head">
+        <div class="sec-num">02</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Temel Değerler ve İş Etiği İlkeleri</h2>
+          <h2 class="en-block en-title">Core Values and Business Ethics Principles</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <p>Tüm ekip üyelerinin görevlerini yürütürken aşağıdaki ilkelere uyması beklenir:</p>
+          <ul>
+            <li><strong>Dürüstlük ve Profesyonellik:</strong> Müşterilere, iş ortaklarına ve çalışma arkadaşlarına karşı açık, doğru ve kanıta dayalı iletişim kurulur.</li>
+            <li><strong>Bağımsızlık ve Objektiflik:</strong> Değerlendirme, denetim ve danışmanlık süreçlerinde kişisel menfaat veya dış baskıdan uzak, tarafsız yargı esas alınır.</li>
+            <li><strong>Gizlilik ve Güvenilirlik:</strong> Kuruma emanet edilen her türlü bilgi, ticari sır ve kişisel veri titizlikle korunur.</li>
+            <li><strong>Hesap Verebilirlik:</strong> Alınan kararlar ve sunulan öneriler izlenebilir, gerekçelendirilebilir ve gerektiğinde denetlenebilir nitelikte olur.</li>
+            <li><strong>Sorumlu Yapay Zekâ Kültürünün Sahiplenilmesi:</strong> Sorumlu, etik ve mevzuata uyumlu yapay zekâ yaklaşımı yalnızca müşteri teslimatlarında değil, günlük iş akışlarında da standart olarak benimsenir.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <p>All team members are expected to uphold the following principles in their daily responsibilities:</p>
+          <ul>
+            <li><strong>Integrity and Professionalism:</strong> Communicating openly, accurately, and based on evidence with clients, partners, and colleagues.</li>
+            <li><strong>Independence and Objectivity:</strong> Exercising impartial judgment in all assessments, audits, and advisory engagements, free from personal interest or external pressure.</li>
+            <li><strong>Confidentiality and Reliability:</strong> Rigorously safeguarding all entrusted information, trade secrets, and personal data.</li>
+            <li><strong>Accountability:</strong> Ensuring decisions and recommendations are traceable, well-justified, and auditable where required.</li>
+            <li><strong>Ownership of Responsible AI Culture:</strong> Adopting responsible, ethical, and compliant AI practices not only in client deliverables but also as the baseline standard in internal workflows.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 3 -->
+    <article id="sec-3" class="section-card">
+      <div class="section-head">
+        <div class="sec-num">03</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Çalışma Düzeni, Hibrit ve Uzaktan Çalışma</h2>
+          <h2 class="en-block en-title">Work Arrangements, Hybrid and Remote Work</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <ul>
+            <li><strong>Çalışma Saatleri:</strong> Standart çalışma düzeni <span class="placeholder">[ör. Pazartesi–Cuma, 09:00–18:00; çekirdek iş birliği saatleri 10:00–16:00]</span> şeklindedir. Saat dilimi farklılıkları olan uluslararası müşteri projelerinde esnek planlama yöneticinin onayıyla yapılır.</li>
+            <li><strong>Hibrit / Uzaktan Çalışma Koşulları:</strong> Uzaktan çalışan personel, güvenilir internet bağlantısı ve müşteri görüşmelerinin mahremiyetini koruyan sessiz bir ortam sağlamakla yükümlüdür. Açık veya ortak ağlarda yalnızca şirket tarafından onaylı VPN bağlantısı kullanılır.</li>
+            <li><strong>İzin ve Devamsızlık:</strong> Yıllık izin, hastalık izni ve acil durum devamsızlıkları <span class="placeholder">[İK sistemi / yönetici bildirimi]</span> üzerinden, yürürlükteki yerel iş hukuku ve şirket içi izin prosedürüne uygun şekilde bildirilir.</li>
+            <li><strong>Bağlantıyı Kesme Hakkı:</strong> Müşteri kaynaklı kritik veya acil güvenlik/uyum olayları dışında, mesai saatleri ve izin günleri haricinde gelen e-posta veya mesajlara anında yanıt verme zorunluluğu bulunmaz.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <ul>
+            <li><strong>Working Hours:</strong> Standard working hours are <span class="placeholder">[e.g., Monday–Friday, 09:00–18:00; core collaboration hours 10:00–16:00]</span>. Flexible scheduling for international client engagements across time zones is coordinated with manager approval.</li>
+            <li><strong>Hybrid and Remote Work Conditions:</strong> Remote personnel must maintain a reliable internet connection and a quiet environment that protects the privacy of client conversations. On public or shared networks, only company-approved VPN connections may be used.</li>
+            <li><strong>Leave and Absence:</strong> Annual leave, sick leave, and emergency absences must be reported through <span class="placeholder">[HR system / manager notification]</span> in accordance with applicable local employment law and internal leave procedures.</li>
+            <li><strong>Right to Disconnect:</strong> Outside working hours and during leave days, personnel are not expected to respond immediately to emails or messages, except in critical or urgent client-related security or compliance incidents.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 4 -->
+    <article id="sec-4" class="section-card accent-teal">
+      <div class="section-head">
+        <div class="sec-num">04</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Saygılı İş Yeri, Eşitlik ve Ayrımcılık Karşıtı İlke</h2>
+          <h2 class="en-block en-title">Respectful Workplace, Equality and Anti-Discrimination</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <p>Computative Solutions; ırk, etnik köken, ulusal köken, din veya inanç, cinsiyet, cinsiyet kimliği, cinsel yönelim, yaş, medeni durum, engellilik veya yürürlükteki mevzuat kapsamında korunan diğer herhangi bir özelliğe dayalı ayrımcılığa, sözlü/fiziksel tacize ve psikolojik tacize (mobbing) karşı sıfır tolerans uygular.</p>
+          <ul>
+            <li>İşe alım, terfi, performans değerlendirme, ücretlendirme ve eğitim fırsatlarında yalnızca liyakat ve objektif ölçütler esas alınır.</li>
+            <li>İş ortamında kapsayıcı, profesyonel ve yapıcı bir iletişim dili kullanılır.</li>
+            <li>Taciz veya ayrımcılık şüphesi içeren her olay, Bölüm 9’daki bildirim kanalı üzerinden gizlilik ilkesiyle incelenir.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <p>Computative Solutions maintains a zero-tolerance stance toward discrimination, verbal or physical harassment, and psychological harassment (bullying/mobbing) based on race, ethnicity, national origin, religion or belief, sex, gender identity, sexual orientation, age, marital status, disability, or any other characteristic protected under applicable law.</p>
+          <ul>
+            <li>Recruitment, promotion, performance evaluation, compensation, and training opportunities are determined strictly on merit and objective criteria.</li>
+            <li>Communication across the workplace must remain inclusive, professional, and constructive.</li>
+            <li>Any suspected incident of harassment or discrimination is investigated confidentially through the reporting channel described in Section 9.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 5 -->
+    <article id="sec-5" class="section-card">
+      <div class="section-head">
+        <div class="sec-num">05</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Çıkar Çatışması, Tarafsızlık ve Hediye Politikası</h2>
+          <h2 class="en-block en-title">Conflicts of Interest, Independence and Gifts Policy</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <div class="highlight-strip">
+            Yapay zekâ yönetişimi ve mevzuat uyumu danışmanlığında güvenilirlik, bağımsızlıktan geçer.
+          </div>
+          <ul>
+            <li><strong>Yan Faaliyet ve Finansal Menfaat:</strong> Müşteri, tedarikçi veya rakip kuruluşlarla kişisel ticari ilişki, danışmanlık, yönetim kurulu üyeliği ya da önemli düzeyde finansal ortaklık bulunması durumunda, işe başlamadan önce veya ilişki doğduğu anda <span class="placeholder">[Yönetim / Uyum Sorumlusu]</span>na yazılı bildirim yapılır ve onay alınır.</li>
+            <li><strong>Araç ve Platform Bağımsızlığı:</strong> Müşterilere önerilen yapay zekâ modelleri, yazılımları veya uyum araçlarıyla ilgili olarak herhangi bir üreticiden kişisel komisyon, teşvik veya gizli menfaat kabul edilmez.</li>
+            <li><strong>Hediye ve Ağırlama:</strong> Mesleki tarafsızlığı etkileyebilecek veya etkilediği izlenimi verebilecek nakit, hediye, seyahat veya ağırlama teklifleri reddedilir. Sembolik sınırın (<span class="placeholder">[ör. eşik değer]</span>) üzerindeki her teklif kayıt altına alınarak uyum sorumlusuna bildirilir.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <div class="highlight-strip">
+            In AI governance and regulatory compliance advisory, credibility begins with independence.
+          </div>
+          <ul>
+            <li><strong>Outside Activities and Financial Interests:</strong> Any personal business relationship, external advisory role, board membership, or material financial interest involving a client, vendor, or competitor must be disclosed in writing and approved by <span class="placeholder">[Management / Compliance Officer]</span> prior to onboarding or as soon as the conflict arises.</li>
+            <li><strong>Vendor and Platform Neutrality:</strong> Personnel may not accept personal commissions, incentives, or undisclosed benefits from any vendor regarding AI models, software, or compliance tools recommended to clients.</li>
+            <li><strong>Gifts and Hospitality:</strong> Cash, gifts, travel, or hospitality that could influence—or appear to influence—professional impartiality must be declined. Any offer exceeding the nominal threshold (<span class="placeholder">[e.g., monetary limit]</span>) must be logged and reported to the Compliance Officer.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 6 -->
+    <article id="sec-6" class="section-card accent-teal">
+      <div class="section-head">
+        <div class="sec-num">06</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Bilgi Güvenliği, Gizlilik ve Kişisel Verilerin Korunması</h2>
+          <h2 class="en-block en-title">Information Security, Confidentiality and Data Protection</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <ul>
+            <li><strong>Gizlilik ve İhtiyaç Kadar Erişim:</strong> Müşteri verileri, model mimarileri, risk değerlendirme raporları, sözleşmeler ve şirket içi metodolojiler gizli bilgidir; yalnızca görevi gereği erişim yetkisi olan kişilerle paylaşılır (<em>need-to-know</em> prensibi).</li>
+            <li><strong>Teknik ve Fiziksel Güvenlik:</strong> Şirket hesaplarında çok faktörlü kimlik doğrulama (MFA) ve onaylı parola yöneticisi kullanımı zorunludur. Kullanılmayan cihazlarda ekran kilidi etkinleştirilir (<em>temiz ekran</em>), gizli belgeler ortak alanlarda bırakılmaz (<em>temiz masa</em>).</li>
+            <li><strong>Kişisel Veriler ve Yetkisiz Araçlar:</strong> Müşteri veya çalışan kişisel verileri, yürürlükteki veri koruma mevzuatına uygun amaçlar dışında işlenemez ve onaysız kişisel cihazlarda ya da yetkisiz bulut servislerinde depolanamaz.</li>
+            <li><strong>İhlal Bildirimi:</strong> Cihaz kaybı, şüpheli e-posta (oltalama) veya veri sızıntısı şüphesi durumunda derhal <a class="inline-link" href="mailto:info@computative.solutions">info@computative.solutions</a> adresine bildirim yapılır.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <ul>
+            <li><strong>Confidentiality and Need-to-Know Access:</strong> Client data, model architectures, risk assessment reports, contracts, and internal methodologies are confidential and may be shared only with personnel authorized to access them for their role (<em>need-to-know</em> principle).</li>
+            <li><strong>Technical and Physical Safeguards:</strong> Multi-factor authentication (MFA) and an approved password manager are mandatory for company accounts. Unattended devices must remain locked (<em>clean screen</em>), and confidential documents must not be left in shared spaces (<em>clean desk</em>).</li>
+            <li><strong>Personal Data and Unauthorized Tools:</strong> Client or employee personal data may not be processed beyond lawful purposes defined under applicable data protection laws, nor stored on unapproved personal devices or unauthorized cloud services.</li>
+            <li><strong>Incident Reporting:</strong> Any lost device, phishing attempt, or suspected data exposure must be reported immediately to <a class="inline-link" href="mailto:info@computative.solutions">info@computative.solutions</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 7 -->
+    <article id="sec-7" class="section-card accent-teal">
+      <div class="section-head">
+        <div class="sec-num">07</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Şirket İçi Sorumlu Yapay Zekâ Kullanımı</h2>
+          <h2 class="en-block en-title">Internal Responsible AI Use</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <p>Şirket, dışarıya sunduğu etik ve uyumlu yapay zekâ ilkelerini kendi operasyonlarında da temel kural olarak uygular:</p>
+          <ul>
+            <li><strong>Veri Paylaşımı Yasağı:</strong> Müşteri gizli bilgileri, ticari sırlar, sözleşme metinleri, kaynak kodları ve kişisel veriler, şirket tarafından yazılı olarak onaylanmamış ve veri işleme/eğitimden muafiyet (<em>opt-out</em>) garantisi bulunmayan genel amaçlı yapay zekâ araçlarına girilemez.</li>
+            <li><strong>Onaylı Araçlar:</strong> Günlük işlerde yalnızca kurumsal lisanslı ve bilgi güvenliği onayından geçmiş yapay zekâ sistemleri kullanılır.</li>
+            <li><strong>İnsan Gözetimi (<em>Human-in-the-Loop</em>):</strong> Yapay zekâ yardımıyla üretilen her analiz, mevzuat yorumu, risk raporu, kod veya müşteri teslimatı; yetkili uzman tarafından doğruluk, kaynak, güncellik ve önyargı kontrolünden geçirilmeden nihai çıktı olarak kullanılamaz.</li>
+            <li><strong>Şeffaflık:</strong> Müşteri sözleşmelerinin, denetim standartlarının veya yürürlükteki düzenlemelerin (ilgili olduğu ölçüde EU AI Act, ISO/IEC 42001 veya NIST AI RMF gibi çerçevelerin) gerektirdiği durumlarda yapay zekâ destekli süreçler açıkça belgelenir ve beyan edilir.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <p>The firm applies the ethical and compliant AI principles it champions externally as mandatory rules within its own operations:</p>
+          <ul>
+            <li><strong>Prohibited Data Input:</strong> Confidential client information, trade secrets, contracts, source code, and personal data must never be entered into general-purpose AI tools lacking written company approval and contractual protection against training or reuse (<em>opt-out</em> guarantees).</li>
+            <li><strong>Approved Tools:</strong> Only enterprise-licensed AI systems cleared by Information Security may be used in day-to-day workflows.</li>
+            <li><strong>Human Oversight (<em>Human-in-the-Loop</em>):</strong> No AI-assisted analysis, regulatory interpretation, risk report, code, or client deliverable may be issued as final without qualified human verification for accuracy, sources, currency, and potential bias.</li>
+            <li><strong>Transparency:</strong> Where required by client agreements, audit standards, or applicable frameworks (including, as relevant, the EU AI Act, ISO/IEC 42001, or the NIST AI RMF), AI-assisted workflows must be clearly documented and disclosed.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 8 -->
+    <article id="sec-8" class="section-card">
+      <div class="section-head">
+        <div class="sec-num">08</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">İş Sağlığı, Güvenliği ve Çalışan Esenliği</h2>
+          <h2 class="en-block en-title">Occupational Health, Safety and Employee Well-Being</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <ul>
+            <li>Ofislerde ve müşteri sahalarında geçerli acil durum, yangın ve fiziksel güvenlik prosedürlerine uyulur.</li>
+            <li>Uzaktan ve hibrit çalışanların uzun süreli ekran kullanımına karşı ergonomik çalışma düzeni kurmaları teşvik edilir (<span class="placeholder">[varsa şirket ekipman desteği politikası]</span>).</li>
+            <li>İş saatleri içinde ve şirket etkinliklerinde yasadışı madde kullanımı kesinlikle yasaktır; alkol ve tütün kullanımı ise ilgili mevzuat ve iş yeri kurallarıyla sınırlandırılır.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <ul>
+            <li>All personnel must follow applicable emergency, fire safety, and physical security procedures at offices and client sites.</li>
+            <li>Remote and hybrid workers are encouraged to maintain ergonomic setups to reduce strain during extended screen use (<span class="placeholder">[reference company equipment support policy, if any]</span>).</li>
+            <li>Illegal substance use is strictly prohibited during working hours and company events; alcohol and tobacco use are restricted in accordance with applicable law and workplace rules.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 9 -->
+    <article id="sec-9" class="section-card">
+      <div class="section-head">
+        <div class="sec-num">09</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Bildirim Kanalları ve Misilleme Yasağı</h2>
+          <h2 class="en-block en-title">Reporting Channels and Non-Retaliation</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <p>Bu politikaya aykırı davranışlar, etik ihlaller, çıkar çatışmaları, güvenlik açıkları veya mevzuat riskleri iyi niyetle <a class="inline-link" href="mailto:info@computative.solutions">info@computative.solutions</a> adresine bildirilebilir.</p>
+          <ul>
+            <li>Bildirimler gizlilik esaslarına göre ve tarafsız biçimde incelenir.</li>
+            <li>İyi niyetle bildirim yapan veya soruşturmaya katkı sağlayan kişilere karşı her türlü misilleme (görev kısıtlama, dışlama, haksız performans değerlendirmesi veya işten çıkarma tehdidi) kesin olarak yasaktır.</li>
+          </ul>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <p>Violations of this policy, ethical concerns, conflicts of interest, security vulnerabilities, or regulatory risks may be reported in good faith via <a class="inline-link" href="mailto:info@computative.solutions">info@computative.solutions</a>.</p>
+          <ul>
+            <li>Reports are reviewed confidentially and impartially.</li>
+            <li>Any form of retaliation—including restricting duties, exclusion, unfair performance evaluations, or threat of termination—against individuals who raise concerns or cooperate with an investigation in good faith is strictly prohibited.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 10 -->
+    <article id="sec-10" class="section-card">
+      <div class="section-head">
+        <div class="sec-num">10</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Politika İhlalleri ve Yaptırımlar</h2>
+          <h2 class="en-block en-title">Policy Violations and Enforcement</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <p>Politika ihlallerinde, olayın niteliği, tekrarı ve oluşturduğu risk düzeyine göre (yürürlükteki yerel iş hukuku ve savunma hakkı kuralları gözetilerek) aşağıdaki kademeli yaptırımlar uygulanabilir:</p>
+          <ol class="tier-list">
+            <li><span class="tier-badge">1</span><span>Sözlü veya yazılı uyarı ve düzeltici eğitim zorunluluğu,</span></li>
+            <li><span class="tier-badge">2</span><span>Sistem erişimlerinin veya proje yetkilerinin geçici ya da kalıcı olarak kısıtlanması,</span></li>
+            <li><span class="tier-badge">3</span><span>Görev değişikliği veya disiplin soruşturması,</span></li>
+            <li class="severe"><span class="tier-badge">4</span><span>Ağır ihlallerde (kasıtlı veri sızıntısı, taciz, rüşvet, ağır çıkar çatışması vb.) iş/danışmanlık sözleşmesinin feshi ve gerektiğinde yasal mercilere bildirim.</span></li>
+          </ol>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <p>Depending on the nature, recurrence, and risk severity of a violation—and subject to applicable local labor law and due-process requirements—the following graduated measures may apply:</p>
+          <ol class="tier-list">
+            <li><span class="tier-badge">1</span><span>Verbal or written warning together with mandatory remedial training,</span></li>
+            <li><span class="tier-badge">2</span><span>Temporary or permanent restriction of system access or project permissions,</span></li>
+            <li><span class="tier-badge">3</span><span>Role reassignment or formal disciplinary investigation,</span></li>
+            <li class="severe"><span class="tier-badge">4</span><span>For severe violations (intentional data leakage, harassment, bribery, serious conflict of interest, etc.), termination of employment or consulting engagement and referral to legal authorities where appropriate.</span></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 11 (NO signature/name/role/date/imza block) -->
+    <article id="sec-11" class="section-card accent-teal">
+      <div class="section-head">
+        <div class="sec-num">11</div>
+        <div class="sec-titles">
+          <h2 class="tr-block">Güncelleme ve Eğitim</h2>
+          <h2 class="en-block en-title">Updates and Training</h2>
+        </div>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-col tr-block">
+          <span class="col-mini-tag">Türkçe</span>
+          <p>Bu politika yılda en az bir kez veya önemli düzenleyici gelişmelerde gözden geçirilerek güncellenir ve tüm ekip üyeleriyle paylaşılır. Tüm personel, işe giriş sürecinde ve yıllık yenileme dönemlerinde bu politika ile bilgi güvenliği ve sorumlu yapay zekâ eğitimlerini tamamlamakla yükümlüdür.</p>
+        </div>
+        <div class="lang-col en-block">
+          <span class="col-mini-tag">English</span>
+          <p>This policy is reviewed and updated at least annually, or following material regulatory developments, and distributed to all team members. All personnel must complete training on this policy, information security, and responsible AI practices during onboarding and annual refresher cycles.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="doc-footer">
+      <div class="footer-brand">
+        <span>COMPUTATIVE SOLUTIONS</span>
+        <span class="dot">•</span>
+        <span>AI Governance &amp; Compliance</span>
+      </div>
+      <div class="footer-meta">
+        <div>
+          <span class="lang-tr">Kurumsal İş Yeri Politikası</span>
+          <span class="lang-tr lang-en"> / </span>
+          <span class="lang-en">Corporate Workplace Policy</span>
+          · v1.0
+        </div>
+        <div><a class="footer-link" href="https://www.computative.solutions" target="_blank" rel="noopener noreferrer">www.computative.solutions</a> · <a class="footer-link" href="mailto:info@computative.solutions">info@computative.solutions</a></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function setView(mode) {
+      document.body.classList.remove('view-both', 'view-tr', 'view-en');
+      document.body.classList.add('view-' + mode);
+      document.documentElement.lang = (mode === 'en') ? 'en' : 'tr';
+
+      var buttons = document.querySelectorAll('.lang-btn');
+      buttons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === mode);
+      });
+    }
+  </script>
+</body>
+</html>
